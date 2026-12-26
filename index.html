@@ -181,7 +181,6 @@
     .skip { position: absolute; left: 12px; top: -48px; z-index: 60; background: #151515; color: #fff; padding: 8px 14px; border: none; border-radius: 6px; font-family: var(--mono); font-size: .8rem; }
     .skip:focus { top: 10px; color: #fff; }
     @media (max-width: 700px) { .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; } }
-    setTimeout(function () { [].forEach.call(doc.querySelectorAll('.reveal:not(.in)'), function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add('in'); }); }, 2500);
 
   /* lightbox */
     .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(15,15,15,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .25s ease; cursor: zoom-out; }
@@ -805,6 +804,7 @@ var I18N = {"pt": {"_title": "André Silva Peixoto de Souza | Engenharia de Simu
     [].forEach.call(doc.querySelectorAll('.reveal'), function (el) { el.classList.add('in'); });
   }
 
+    setTimeout(function () { [].forEach.call(doc.querySelectorAll('.reveal:not(.in)'), function (el) { var r = el.getBoundingClientRect(); if (r.top < window.innerHeight) el.classList.add('in'); }); }, 2500);
   /* lightbox */
   var lb = doc.querySelector('.lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
   function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
